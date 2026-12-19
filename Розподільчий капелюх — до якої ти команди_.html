@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Розподільчий капелюх — до якої ти команди?</title>
+<meta name="claude:search" content="Інтерактивний тест у стилі Гаррі Поттера, що визначає твою команду: Ґрифіндор, Слизерин, Когтевран чи Пуфендуй. Відповідаєш на шість запитань, а Розподільчий капелюх називає результат. Темний магічний вигляд зі свічками та золотими літерами.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0a14; --bg2:#1b1228; --gold:#e3c27a; --parch:#f1e4c3; --ink:#2a1d0f; --muted:#b9a98a;
+  --accent:#e3c27a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#2b1d44 0%,var(--bg) 62%) fixed;color:var(--parch);
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:20px;line-height:1.5;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:28px 20px 60px}
+h1,h2{font-family:"Cinzel Decorative",Georgia,serif;color:var(--gold);text-align:center;margin:0;letter-spacing:.04em;
+  text-shadow:0 0 18px rgba(227,194,122,.45)}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.2}
+h2{font-size:clamp(24px,6vw,36px)}
+.sub{text-align:center;color:var(--muted);font-style:italic;margin:14px auto 28px;max-width:30em}
+.hat{display:block;margin:6px auto 0;width:210px;max-width:60%;overflow:visible;filter:drop-shadow(0 0 18px rgba(227,194,122,.4))}
+#hb{transform-origin:50% 95%;animation:sway 5s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.pup{animation:look 7s ease-in-out infinite}
+#mouth{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.talk #mouth{animation:yap .2s infinite alternate}
+.jump #hb{animation:jump .9s ease-out}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-3px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes look{0%,40%,100%{transform:translateX(0)}50%,70%{transform:translateX(-3px)}80%,90%{transform:translateX(3px)}}
+@keyframes yap{from{transform:scaleY(1)}to{transform:scaleY(4.5)}}
+@keyframes jump{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-26px) scale(1.12) rotate(-6deg)}55%{transform:translateY(0) scale(.96) rotate(5deg)}100%{transform:none}}
+.say{position:relative;min-height:3.4em;max-width:480px;margin:14px auto 26px;padding:12px 18px;text-align:center;font-style:italic;font-size:1.15rem;color:var(--parch);background:rgba(27,18,40,.88);border:1.5px solid var(--gold);border-radius:14px;box-shadow:0 0 18px rgba(227,194,122,.25)}
+.say::before{content:"";position:absolute;top:-9px;left:50%;margin-left:-8px;width:14px;height:14px;background:rgba(27,18,40,1);border-left:1.5px solid var(--gold);border-top:1.5px solid var(--gold);transform:rotate(45deg)}
+.say.loud{font-style:normal;font-weight:700;font-size:1.5rem;color:var(--gold);text-shadow:0 0 14px rgba(227,194,122,.7)}
+.card{background:linear-gradient(160deg,#f3e6c6,#e4d1a0);color:var(--ink);border-radius:6px;padding:26px 24px;
+  box-shadow:0 0 0 2px #8a6a2f,0 0 0 5px #0d0a14,0 0 0 6px var(--gold),0 18px 50px rgba(0,0,0,.6)}
+.card h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;margin:0 0 18px;line-height:1.3;font-weight:700}
+.prog{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin:0 0 20px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9a6f22,var(--gold));transition:width .5s}
+.count{text-align:center;color:var(--muted);font-style:italic;margin-bottom:8px;font-size:.95rem}
+.opt{display:flex;gap:12px;width:100%;text-align:left;font:inherit;font-size:1.05rem;color:var(--ink);cursor:pointer;
+  background:rgba(255,255,255,.35);border:1.5px solid #8a6a2f;border-radius:4px;padding:12px 14px;margin:0 0 10px;transition:background .2s,transform .2s,box-shadow .2s}
+.opt b{font-weight:700;min-width:1.2em;color:#7a4e10}
+.opt:hover{background:rgba(255,255,255,.7);box-shadow:0 0 14px rgba(154,111,34,.5);transform:translateX(3px)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid #5b2fa0;outline-offset:2px}
+.opt.sel{background:#2a1d0f;color:var(--parch);border-color:var(--gold)}
+.opt.sel b{color:var(--gold)}
+.btn{display:block;margin:26px auto 0;font:inherit;font-weight:700;font-size:1.1rem;letter-spacing:.04em;cursor:pointer;
+  color:var(--ink);background:linear-gradient(180deg,#f0d38a,#c39a43);border:0;border-radius:30px;padding:12px 34px;
+  box-shadow:0 0 22px rgba(227,194,122,.45);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(227,194,122,.75)}
+.hide{display:none}
+.res{text-align:center}
+.crest{width:130px;height:150px;margin:0 auto 10px;display:block;filter:drop-shadow(0 0 22px var(--accent))}
+.res h2{color:var(--accent);text-shadow:0 0 24px var(--accent)}
+.motto{font-style:italic;color:var(--muted);margin:6px 0 20px;font-size:1.15rem}
+.traits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px;padding:0;list-style:none}
+.traits li{border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:3px 14px;font-size:1rem}
+.desc{color:var(--parch);max-width:32em;margin:0 auto 24px}
+.bars{text-align:left;max-width:420px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.98rem}
+.bar span:first-child{width:92px}
+.bar .t{flex:1;height:8px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;transition:width 1s .2s}
+.bar span:last-child{width:38px;text-align:right;color:var(--muted)}
+.fade{animation:fd .5s}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+  <svg class="hat" id="hat" viewBox="0 0 200 190" aria-hidden="true">
+    <g id="hb">
+      <path d="M8 160 Q100 136 192 160 Q190 180 100 184 Q10 180 8 160Z" fill="#3b2718" stroke="#e3c27a" stroke-width="2.5"/>
+      <path d="M44 156 Q54 104 78 70 Q90 38 114 22 Q136 8 158 26 Q166 34 154 38 Q138 36 132 52 Q148 100 158 156 Q100 140 44 156Z" fill="#5a3f2b" stroke="#e3c27a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M47 138 Q100 124 156 138 L158 154 Q100 140 44 154Z" fill="#2c1d12" stroke="#e3c27a" stroke-width="1.5"/>
+      <rect x="92" y="134" width="16" height="14" rx="2" fill="none" stroke="#e3c27a" stroke-width="2"/>
+      <path d="M70 84 l8 4 M72 90 l8 4 M132 78 l-8 6 M134 86 l-8 5" stroke="#e3c27a" stroke-width="1.6" opacity=".6" stroke-linecap="round"/>
+      <path d="M76 94 Q86 84 96 92" stroke="#2c1d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M108 92 Q118 82 128 92" stroke="#2c1d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g class="eye"><ellipse cx="86" cy="104" rx="9" ry="6.5" fill="#120a05"/><circle class="pup" cx="86" cy="104" r="2.6" fill="#f6dd9a"/></g>
+      <g class="eye"><ellipse cx="118" cy="104" rx="9" ry="6.5" fill="#120a05"/><circle class="pup" cx="118" cy="104" r="2.6" fill="#f6dd9a"/></g>
+      <path d="M98 108 Q102 120 98 124" stroke="#2c1d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse id="mouth" cx="102" cy="124" rx="20" ry="3" fill="#120a05"/>
+    </g>
+  </svg>
+  <div class="say" id="say" aria-live="polite"></div>
+
+  <section id="start" class="fade">
+    <h1>Розподільчий капелюх</h1>
+    <p class="sub">Сядь зручніше й надінь капелюха. Відповідай щиро: він чує не слова, а серце.</p>
+    <button class="btn" id="go">Почати розподіл</button>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="count" id="count"></div>
+    <div class="prog"><i id="pb"></i></div>
+    <div class="card fade" id="card"></div>
+    <button class="btn hide" id="next">Далі</button>
+  </section>
+
+  <section id="result" class="hide res"></section>
+</main>
+
+<script>
+const Q=[
+ {q:"Ти потрапив у незнайоме місце, де сталася проблема. Що робитимеш?",a:[
+  ["А","Не боятимуся ризикнути та спробую допомогти.","g"],
+  ["Б","Спочатку все досліджу та знайду логічне рішення.","r"],
+  ["В","Заспокою інших і спробую всіх об'єднати.","h"],
+  ["Г","Знайду нестандартний спосіб вирішення.","s"]]},
+ {q:"Яку суперсилу ти обрав би?",a:[
+  ["А","Надзвичайну сміливість.","g"],
+  ["Б","Мудрість і неймовірну пам'ять.","r"],
+  ["В","Здатність розуміти інших людей.","h"],
+  ["Г","Уміння досягати будь-якої мети.","s"]]},
+ {q:"Що для тебе найважливіше?",a:[
+  ["А","Справедливість.","g"],
+  ["Б","Знання.","r"],
+  ["В","Дружба та вірність.","h"],
+  ["Г","Успіх і самореалізація.","s"]]},
+ {q:"У друга неприємності, а правила забороняють допомагати. Як вчинеш?",a:[
+  ["А","Допоможу відкрито, нехай буде що буде.","g"],
+  ["Б","Пошукаю в правилах лазівку, яку ніхто не помітив.","s"],
+  ["В","Залишуся поруч і підтримаю, скільки потрібно.","h"],
+  ["Г","Розберуся, чому правило таке, і запропоную краще.","r"]]},
+ {q:"Яке місце в замку тебе приваблює найбільше?",a:[
+  ["А","Квідичне поле, де вирішує відвага.","g"],
+  ["Б","Величезна бібліотека з таємними книжками.","r"],
+  ["В","Тепла кухня, де завжди на когось чекають.","h"],
+  ["Г","Підземелля з тихими зачиненими кімнатами.","s"]]},
+ {q:"Як ти ставишся до довгої важкої справи?",a:[
+  ["А","Рвуся вперед і не здаюся, поки не вийде.","g"],
+  ["Б","Складаю план і рухаюся до мети крок за кроком.","s"],
+  ["В","Працюю терпляче, разом із друзями, нікого не кидаю.","h"],
+  ["Г","Захоплююся самою ідеєю й вигадую нові шляхи.","r"]]}
+];
+const H={
+ g:{n:"Ґрифіндор",m:"Серце лева",c:"#e0443a",c2:"#f0b429",tr:["Відважність","Рішучість","Справедливість","Лідерство"],
+  d:"Ти не боїшся ризикувати, коли треба захистити інших. Твоя сила в сміливому серці та вмінні повести людей за собою."},
+ s:{n:"Слизерин",m:"Сила розуму",c:"#2fa36b",c2:"#c0c8d0",tr:["Цілеспрямованість","Хитрість","Винахідливість","Стратегічне мислення"],
+  d:"Ти бачиш мету і знаєш, як до неї дійти. Амбіційність та гострий розум допомагають тобі знаходити шляхи там, де інші бачать стіну."},
+ r:{n:"Когтевран",m:"Крила мудрості",c:"#4a8bf0",c2:"#c9a35a",tr:["Допитливість","Креативність","Аналітичність","Уява"],
+  d:"Тебе кличуть знання й нові ідеї. Ти любиш розуміти, як усе влаштоване, і мислиш так, як не вдається більшості."},
+ h:{n:"Пуфендуй",m:"Золоте серце",c:"#f0c419",c2:"#8b6a3a",tr:["Турботливість","Вірність","Терплячість","Командність"],
+  d:"Ти добрий, надійний і справжній друг. Саме такі люди згуртовують команду й роблять так, що кожному поруч тепло."}
+};
+const $=id=>document.getElementById(id);
+let tm;
+function say(t,loud){
+  const s=$("say"),h=$("hat");clearInterval(tm);s.textContent="";s.classList.toggle("loud",!!loud);
+  h.classList.add("talk");let k=0;
+  tm=setInterval(()=>{s.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(tm);h.classList.remove("talk")}},loud?70:36);
+}
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const INTRO="Хмм… Ще одна юна голова. Сідай, подивимось, що в ній ховається.";
+const THINK=["Хмм… Непросте запитання, правда?","Цікаво… Дуже цікаво…","Ого, а тут є над чим подумати.","Не поспішай. Я нікуди не зникну.","Хмм… Я бачу тебе наскрізь.","Останнє запитання… і я знатиму."];
+const REACT={g:["О, сміливості тобі не позичати!","Відважно, відважно…"],s:["Ага, амбіції. Це мені подобається…","Хитро! Дуже хитро…"],r:["Гострий розум… Так, так.","Допитливість — це добре."],h:["Вірність. Рідкісна якість.","Добре серце… Це помітно."]};
+let i=0,sc,pick;
+function show(id){["start","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id))}
+function start(){i=0;sc={g:0,s:0,r:0,h:0};show("quiz");render()}
+function shout(){const h=$("hat");h.classList.remove("jump");void h.getBoundingClientRect();h.classList.add("jump");setTimeout(()=>h.classList.remove("jump"),1000)}
+function render(){
+  const x=Q[i];pick=null;say(THINK[i%THINK.length]);
+  $("count").textContent="Запитання "+(i+1)+" з "+Q.length;
+  $("pb").style.width=(i/Q.length*100)+"%";
+  const c=$("card");c.classList.remove("fade");void c.offsetWidth;c.classList.add("fade");
+  c.innerHTML="<h3></h3>";c.firstChild.textContent=x.q;
+  x.a.forEach((o,k)=>{
+    const b=document.createElement("button");b.className="opt";b.type="button";
+    b.innerHTML="<b>"+o[0]+".</b><span></span>";b.lastChild.textContent=o[1];
+    b.onclick=()=>{pick=o[2];say(pk(REACT[o[2]]));[...c.querySelectorAll(".opt")].forEach(e=>e.classList.remove("sel"));b.classList.add("sel");$("next").classList.remove("hide")};
+    c.appendChild(b);
+  });
+  $("next").classList.add("hide");
+  $("next").textContent=i===Q.length-1?"Почути вирок капелюха":"Далі";
+}
+function crest(h){
+  return '<svg class="crest" viewBox="0 0 130 150" aria-hidden="true"><path d="M8 10 H122 V80 Q122 128 65 146 Q8 128 8 80Z" fill="'+h.c+'" stroke="#e3c27a" stroke-width="4"/>'+
+  '<path d="M65 10 V146 M8 62 H122" stroke="'+h.c2+'" stroke-width="5" opacity=".75"/>'+
+  '<path d="M65 40 L73 62 L96 62 L77 76 L84 98 L65 85 L46 98 L53 76 L34 62 L57 62Z" fill="'+h.c2+'" stroke="#0d0a14" stroke-width="2"/></svg>';
+}
+function finish(){
+  const mx=Math.max(...Object.values(sc));
+  const top=Object.keys(sc).filter(k=>sc[k]===mx);
+  const key=top[Math.floor(Math.random()*top.length)];
+  const h=H[key],r=$("result"),tot=Q.length;
+  r.style.setProperty("--accent",h.c);
+  r.className="res fade";
+  r.innerHTML=crest(h)+"<h2></h2><div class='motto'></div><ul class='traits'></ul><p class='desc'></p><div class='bars'></div>"+
+   "<button class='btn' id='again'>Пройти ще раз</button>";
+  r.querySelector("h2").textContent=h.n;
+  r.querySelector(".motto").textContent="«"+h.m+"»";
+  r.querySelector(".desc").textContent=h.d;
+  h.tr.forEach(t=>{const l=document.createElement("li");l.textContent=t;r.querySelector(".traits").appendChild(l)});
+  const bars=r.querySelector(".bars");
+  Object.keys(H).forEach(k=>{
+    const p=Math.round(sc[k]/tot*100);
+    const d=document.createElement("div");d.className="bar";
+    d.innerHTML="<span></span><div class='t'><i></i></div><span>"+p+"%</span>";
+    d.firstChild.textContent=H[k].n;d.querySelector("i").style.background=H[k].c;
+    bars.appendChild(d);
+    setTimeout(()=>d.querySelector("i").style.width=p+"%",60);
+  });
+  $("again").onclick=()=>{show("start");say(INTRO)};
+  show("result");window.scrollTo(0,0);shout();say("Отже… "+h.n.toUpperCase()+"!",true);
+}
+$("go").onclick=start;
+setTimeout(()=>say(INTRO),500);
+$("next").onclick=()=>{
+  if(!pick)return;sc[pick]++;i++;
+  if(i<Q.length)render();else{$("pb").style.width="100%";finish()}
+};
+/* мерехтливі зорі / свічки */
+(function(){
+  const c=$("stars"),x=c.getContext("2d");let W,Hh,P=[];
+  function rs(){W=c.width=innerWidth;Hh=c.height=innerHeight;P=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*Hh,r:Math.random()*1.6+.3,p:Math.random()*6.28,s:Math.random()*.02+.005}))}
+  rs();addEventListener("resize",rs);
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function d(){x.clearRect(0,0,W,Hh);P.forEach(o=>{o.p+=o.s;x.globalAlpha=.35+.65*Math.abs(Math.sin(o.p));x.fillStyle="#f6dd9a";x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fill();if(!still)o.y-=.08;if(o.y<-5)o.y=Hh+5});if(!still)requestAnimationFrame(d)}
+  d();
+})();
+</script>
+</body>
+</html>
